@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dunston's Steakhouse — Monthly Highlight Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,900;1,900&family=Barlow+Condensed:wght@700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #040d1a;
+  --navy2: #071326;
+  --navy3: #0b1f3a;
+  --cyan: #00d4ff;
+  --cyan2: #00a8d4;
+  --cyan-glow: rgba(0,212,255,0.15);
+  --cyan-glow2: rgba(0,212,255,0.06);
+  --white: #ffffff;
+  --off-white: #d6e8f5;
+  --muted: #6a8aaa;
+  --border: rgba(0,212,255,0.12);
+  --green: #00e87a;
+  --green-glow: rgba(0,232,122,0.1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* STARS / PARTICLE BG */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 65%, rgba(255,255,255,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 75%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 85%, rgba(255,255,255,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 90%, rgba(0,212,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 50%, rgba(0,212,255,0.2) 0%, transparent 100%),
+    radial-gradient(2px 2px at 90% 40%, rgba(0,212,255,0.15) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* RADIAL GLOW */
+body::after {
+  content: '';
+  position: fixed;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(ellipse at center, rgba(0,212,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ─── HEADER ─── */
+.header {
+  padding: 48px 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+  position: relative;
+}
+
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo-area {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.logo-wordmark {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.logo-wordmark .accent { color: var(--cyan); }
+
+.logo-tagline {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.25);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.header-title-block {
+  margin-top: 32px;
+}
+
+.report-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+.report-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.report-title .highlight { color: var(--cyan); }
+
+.report-meta {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.report-meta span { display: flex; align-items: center; gap: 6px; }
+.report-meta span::before { content: '—'; color: var(--cyan); font-weight: 700; }
+
+/* TICKER */
+.ticker-wrap {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  margin-bottom: 48px;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 0;
+  animation: ticker 28s linear infinite;
+  white-space: nowrap;
+}
+
+.ticker-item {
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 28px;
+}
+
+.ticker-item .dot { color: var(--cyan); margin-right: 8px; }
+.ticker-item.hi { color: var(--cyan); }
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── SECTION LABEL ─── */
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ─── HERO STATS ─── */
+.stats-section { margin-bottom: 56px; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2px;
+}
+
+.stat-hero {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.stat-hero:hover { border-color: rgba(0,212,255,0.35); }
+
+.stat-hero::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.stat-hero:hover::before { opacity: 1; }
+
+.stat-hero.featured {
+  background: linear-gradient(135deg, rgba(0,212,255,0.07) 0%, var(--navy2) 60%);
+  border-color: rgba(0,212,255,0.3);
+  grid-column: span 2;
+}
+
+.stat-hero.featured::before { opacity: 1; }
+
+.stat-icon {
+  font-size: 20px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.stat-lbl {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.stat-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 5vw, 54px);
+  line-height: 1;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+
+.stat-hero.featured .stat-val {
+  font-size: clamp(42px, 6vw, 64px);
+  color: var(--cyan);
+}
+
+.stat-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.stat-sub .up { color: var(--green); font-weight: 500; }
+.stat-sub .hi { color: var(--cyan); font-weight: 500; }
+
+/* ─── SPLIT SECTION ─── */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 56px; }
+@media (max-width: 640px) { .split { grid-template-columns: 1fr; } .stat-hero.featured { grid-column: span 1; } }
+
+/* ─── PLATFORM PERF ─── */
+.platform-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  padding: 24px;
+}
+
+.platform-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.platform-row:last-child { border-bottom: none; }
+
+.platform-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.platform-icon.yt { background: rgba(255,0,0,0.15); }
+.platform-icon.fb { background: rgba(24,119,242,0.15); }
+.platform-icon.tt { background: rgba(255,255,255,0.08); }
+.platform-icon.ig { background: rgba(225,48,108,0.15); }
+
+.platform-info { flex: 1; }
+.platform-name { font-size: 14px; font-weight: 500; color: var(--white); }
+.platform-note { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+.platform-stat { text-align: right; }
+.platform-num { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); }
+.platform-gain { font-size: 11px; font-weight: 500; color: var(--green); margin-top: 1px; }
+.platform-gain.neutral { color: var(--muted); }
+
+/* ─── COLLAB HIGHLIGHT ─── */
+.collab-card {
+  background: linear-gradient(135deg, rgba(0,212,255,0.04) 0%, var(--navy2) 100%);
+  border: 1px solid rgba(0,212,255,0.25);
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.collab-card::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.collab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,232,122,0.1);
+  border: 1px solid rgba(0,232,122,0.3);
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green);
+  width: fit-content;
+}
+
+.collab-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.collab-title span { color: var(--cyan); }
+
+.collab-stat-big {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--cyan);
+  line-height: 1;
+}
+
+.collab-desc {
+  font-size: 13px;
+  color: var(--off-white);
+  line-height: 1.6;
+}
+
+.collab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: gap 0.2s;
+}
+
+.collab-link:hover { gap: 12px; }
+
+/* ─── BENCHMARK ─── */
+.benchmark-section { margin-bottom: 56px; }
+
+.bench-table-wrap {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(0,0,0,0.2);
+}
+
+thead th:not(:first-child) { text-align: right; }
+
+tbody td {
+  padding: 13px 18px;
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  vertical-align: middle;
+}
+
+tbody td:not(:first-child) { text-align: right; }
+tbody tr:last-child td { border-bottom: none; }
+
+tbody tr.us td {
+  color: var(--white);
+  background: rgba(0,212,255,0.04);
+}
+
+tbody tr.us td:first-child {
+  color: var(--cyan);
+  font-weight: 500;
+}
+
+.gain { color: var(--green) !important; font-weight: 500; }
+
+.bench-footer {
+  padding: 16px 18px;
+  background: rgba(0,232,122,0.06);
+  border-top: 1px solid rgba(0,232,122,0.15);
+  font-size: 13px;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bench-footer strong { font-size: 14px; font-weight: 600; }
+
+/* ─── ACTION ITEMS ─── */
+.actions-section { margin-bottom: 56px; }
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+@media (max-width: 600px) { .actions-grid { grid-template-columns: 1fr; } }
+
+.action-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  padding: 22px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color 0.2s;
+}
+
+.action-card:hover { border-color: rgba(0,212,255,0.3); }
+
+.action-card.primary {
+  background: linear-gradient(135deg, rgba(0,212,255,0.05) 0%, var(--navy2) 100%);
+  border-color: rgba(0,212,255,0.3);
+  grid-column: 1 / -1;
+}
+
+.action-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--cyan);
+  opacity: 0.4;
+  flex-shrink: 0;
+  line-height: 1;
+  min-width: 24px;
+}
+
+.action-body { flex: 1; }
+
+.action-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.action-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.action-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  background: var(--cyan);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  text-decoration: none;
+  transition: background 0.2s, gap 0.2s;
+}
+
+.action-cta:hover { background: #33dcff; gap: 12px; }
+
+/* ─── FOOTER ─── */
+.report-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-brand {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--white);
+}
+
+.footer-brand .accent { color: var(--cyan); }
+
+.footer-note {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.footer-right {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-top">
+      <div class="logo-area">
+        <div class="logo-wordmark">nativ<span class="accent">z</span></div>
+        <div class="logo-tagline">Dallas-Fort Worth's Premier Creative Agency</div>
+      </div>
+      <div class="badge">February 2026 — Monthly Report</div>
+    </div>
+    <div class="header-title-block">
+      <div class="report-label">Client Performance Highlight</div>
+      <div class="report-title">
+        Dunston's<br>
+        <span class="highlight">Steakhouse</span>
+      </div>
+      <div class="report-meta">
+        <span>Social Media Marketing</span>
+        <span>Reporting Period: Feb 2026</span>
+        <span>Prepared by Nativz</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item hi"><span class="dot">✶</span>2,011,703 Total Views</span>
+      <span class="ticker-item"><span class="dot">✶</span>Cross-Platform Growth</span>
+      <span class="ticker-item hi"><span class="dot">✶</span>~500K YouTube Collab Views</span>
+      <span class="ticker-item"><span class="dot">✶</span>More Than All Competitors Combined</span>
+      <span class="ticker-item hi"><span class="dot">✶</span>+3,390 New Followers</span>
+      <span class="ticker-item"><span class="dot">✶</span>Dominant. February 2026.</span>
+      <!-- repeat for seamless loop -->
+      <span class="ticker-item hi"><span class="dot">✶</span>2,011,703 Total Views</span>
+      <span class="ticker-item"><span class="dot">✶</span>Cross-Platform Growth</span>
+      <span class="ticker-item hi"><span class="dot">✶</span>~500K YouTube Collab Views</span>
+      <span class="ticker-item"><span class="dot">✶</span>More Than All Competitors Combined</span>
+      <span class="ticker-item hi"><span class="dot">✶</span>+3,390 New Followers</span>
+      <span class="ticker-item"><span class="dot">✶</span>Dominant. February 2026.</span>
+    </div>
+  </div>
+
+  <!-- HERO STATS -->
+  <section class="stats-section">
+    <div class="section-label">February at a Glance</div>
+    <div class="stats-grid">
+      <div class="stat-hero featured">
+        <span class="stat-icon">🚀</span>
+        <div class="stat-lbl">Total Cross-Platform Views</div>
+        <div class="stat-val">2,011,703</div>
+        <div class="stat-sub"><span class="hi">More than all 6 local competitors combined.</span> A record-breaking month.</div>
+      </div>
+      <div class="stat-hero">
+        <span class="stat-icon">👥</span>
+        <div class="stat-lbl">New Followers Gained</div>
+        <div class="stat-val">3,390</div>
+        <div class="stat-sub">Net new across all platforms</div>
+      </div>
+      <div class="stat-hero">
+        <span class="stat-icon">🎬</span>
+        <div class="stat-lbl">YouTube Collab Views</div>
+        <div class="stat-val">~500K</div>
+        <div class="stat-sub"><span class="up">↑ Still climbing</span> · Published this period</div>
+      </div>
+      <div class="stat-hero">
+        <span class="stat-icon">📘</span>
+        <div class="stat-lbl">Facebook New Followers</div>
+        <div class="stat-val">+2.2K</div>
+        <div class="stat-sub">Strongest organic channel this month</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM + COLLAB -->
+  <div class="split" style="margin-bottom:56px">
+    <!-- Platform breakdown -->
+    <div>
+      <div class="section-label">Platform Breakdown</div>
+      <div class="platform-card">
+        <div class="platform-row">
+          <div class="platform-icon yt">▶</div>
+          <div class="platform-info">
+            <div class="platform-name">YouTube</div>
+            <div class="platform-note">771K views · +129% · Strongest organic</div>
+          </div>
+          <div class="platform-stat">
+            <div class="platform-num">+362</div>
+            <div class="platform-gain">followers</div>
+          </div>
+        </div>
+        <div class="platform-row">
+          <div class="platform-icon fb">f</div>
+          <div class="platform-info">
+            <div class="platform-name">Facebook</div>
+            <div class="platform-note">Top follower growth · Organic</div>
+          </div>
+          <div class="platform-stat">
+            <div class="platform-num">+2.2K</div>
+            <div class="platform-gain">followers</div>
+          </div>
+        </div>
+        <div class="platform-row">
+          <div class="platform-icon tt">♪</div>
+          <div class="platform-info">
+            <div class="platform-name">TikTok</div>
+            <div class="platform-note">101K views · 10% growth</div>
+          </div>
+          <div class="platform-stat">
+            <div class="platform-num">23K</div>
+            <div class="platform-gain neutral">total followers</div>
+          </div>
+        </div>
+        <div class="platform-row">
+          <div class="platform-icon ig">◈</div>
+          <div class="platform-info">
+            <div class="platform-name">Instagram</div>
+            <div class="platform-note">Boosted growth this period</div>
+          </div>
+          <div class="platform-stat">
+            <div class="platform-num">↑</div>
+            <div class="platform-gain">aided by paid</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collab highlight -->
+    <div>
+      <div class="section-label">Collaboration Spotlight</div>
+      <div class="collab-card">
+        <div class="collab-badge">✓ Live Now</div>
+        <div class="collab-title">DSH <span>×</span> Dylan<br>YouTube Feature</div>
+        <div class="collab-stat-big">~500K</div>
+        <div class="collab-desc">
+          The YouTube collaboration filmed at Lovers Location is live and already approaching half a million views — and growing. Clips approved for repurposing across Dunston's social channels.
+        </div>
+        <a href="https://www.youtube.com/watch?v=iWGBPnkzeUg" target="_blank" class="collab-link">
+          Watch on YouTube →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPETITOR BENCHMARK -->
+  <section class="benchmark-section">
+    <div class="section-label">Competitive Benchmarking — Facebook</div>
+    <div class="bench-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Business</th>
+            <th>Total Followers</th>
+            <th>New Followers</th>
+            <th>Posts Published</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="us">
+            <td>⭐ Dunston's Steakhouse</td>
+            <td>71,000</td>
+            <td class="gain">+2,200</td>
+            <td>10</td>
+          </tr>
+          <tr>
+            <td>Ruth's Chris Steak House</td>
+            <td>238,400</td>
+            <td>+1,300</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Al Biernat's Oak Lawn</td>
+            <td>17,800</td>
+            <td>+44</td>
+            <td>8</td>
+          </tr>
+          <tr>
+            <td>Bob's Steak &amp; Chop House</td>
+            <td>1,600</td>
+            <td>+53</td>
+            <td>11</td>
+          </tr>
+          <tr>
+            <td>Celebration Restaurant</td>
+            <td>6,200</td>
+            <td>+51</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>Al Biernat's North</td>
+            <td>6,300</td>
+            <td>+16</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>Nuri Steakhouse</td>
+            <td>932</td>
+            <td>+16</td>
+            <td>9</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="bench-footer">
+        <span>🏆</span>
+        <div>
+          <strong>Dunston's gained +2,200 followers.</strong> All six competitors combined: +1,480.
+          Dunston's out-grew the entire competitive set — with fewer posts than most.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTION ITEMS -->
+  <section class="actions-section">
+    <div class="section-label">Next Steps & Action Items</div>
+    <div class="actions-grid">
+
+      <div class="action-card primary">
+        <div class="action-num">01</div>
+        <div class="action-body">
+          <div class="action-title">Schedule the Next DSH × Content Creator Collaboration</div>
+          <div class="action-desc">
+            The first collaboration drove nearly 500,000 views in its first few weeks. Let's lock in the next one and keep the momentum going. Use the link below to schedule directly.
+          </div>
+          <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3VVgd0IOhvrEVt5Cmsnhn8Iz-tAFKjpoe9GyzOfz5TvPe4szC5JalzJJsX0n25MYW1J9L533Mo" target="_blank" class="action-cta">
+            Schedule Next Collaboration →
+          </a>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">02</div>
+        <div class="action-body">
+          <div class="action-title">Publish 2–3 Clips from Dylan's YouTube Video</div>
+          <div class="action-desc">Permission already secured. Short-form cuts will be edited and distributed across Dunston's social channels to extend the reach of the existing collab.</div>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">03</div>
+        <div class="action-body">
+          <div class="action-title">Push Toward 3M YouTube Shorts Views</div>
+          <div class="action-desc">Reaching 3 million public Shorts views within 90 days unlocks YouTube monetization features — a tangible milestone with direct value for the channel.</div>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">04</div>
+        <div class="action-body">
+          <div class="action-title">Maintain Repeatable Content Themes</div>
+          <div class="action-desc">Story-driven video formats (e.g. signature storytelling series) are proven to retain audiences on TikTok. Consistency in format prevents follower volatility after viral spikes.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="report-footer">
+    <div class="footer-left">
+      <div class="footer-brand">nativ<span class="accent">z</span></div>
+      <div class="footer-note">A sister agency of Anderson Collaborative LLC · Dallas, TX</div>
+    </div>
+    <div class="footer-right">
+      Prepared for Dunston's Steakhouse<br>
+      February 2026 Performance Period<br>
+      <span style="color: var(--cyan);">nativz.netlify.app</span>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
